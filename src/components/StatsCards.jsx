@@ -1,7 +1,7 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { formatCurrency } from "../utils/dataHelpers";
 
-const StatsCards = ({ expenses }) => {
+const StatsCards = ({ expenses, loading = false }) => {
   const stats = useMemo(() => {
     const total = expenses.reduce(
       (sum, exp) => sum + parseFloat(exp.amount),
@@ -45,8 +45,8 @@ const StatsCards = ({ expenses }) => {
           />
         </svg>
       ),
-      color: "bg-primary-500",
-      bgColor: "bg-primary-50 dark:bg-primary-900/20",
+      color: "text-sky-600 dark:text-sky-300",
+      bgColor: "bg-sky-50 dark:bg-sky-950/60",
     },
     {
       title: "This Month",
@@ -66,8 +66,8 @@ const StatsCards = ({ expenses }) => {
           />
         </svg>
       ),
-      color: "bg-green-500",
-      bgColor: "bg-green-50 dark:bg-green-900/20",
+      color: "text-emerald-600 dark:text-emerald-300",
+      bgColor: "bg-emerald-50 dark:bg-emerald-950/50",
     },
     {
       title: "Average",
@@ -87,8 +87,8 @@ const StatsCards = ({ expenses }) => {
           />
         </svg>
       ),
-      color: "bg-orange-500",
-      bgColor: "bg-orange-50 dark:bg-orange-900/20",
+      color: "text-amber-600 dark:text-amber-300",
+      bgColor: "bg-amber-50 dark:bg-amber-950/50",
     },
     {
       title: "Transactions",
@@ -108,32 +108,29 @@ const StatsCards = ({ expenses }) => {
           />
         </svg>
       ),
-      color: "bg-purple-500",
-      bgColor: "bg-purple-50 dark:bg-purple-900/20",
+      color: "text-violet-600 dark:text-violet-300",
+      bgColor: "bg-violet-50 dark:bg-violet-950/50",
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      {cards.map((card, index) => (
+    <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {cards.map((card) => (
         <div
-          key={index}
-          className="card p-6 hover:shadow-lg transition-all duration-200"
+          key={card.title}
+          className="card group rounded-2xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:p-6"
         >
-          <div className="flex items-center justify-between mb-4">
-            <div className={`p-3 rounded-xl ${card.bgColor}`}>
-              <div
-                className={`text-white ${card.color.replace("bg-", "text-")}`}
-              >
-                {card.icon}
-              </div>
+          <div className="mb-5 flex items-center justify-between">
+            <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${card.bgColor} ${card.color}`}>
+              {card.icon}
             </div>
+            <span className="rounded-full bg-slate-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:bg-slate-900 dark:text-slate-500">Live</span>
           </div>
-          <h3 className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+          <h3 className="mb-1 text-sm font-medium text-slate-500 dark:text-slate-400">
             {card.title}
           </h3>
-          <p className="text-2xl font-bold text-gray-900 dark:text-white">
-            {card.value}
+          <p className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-[1.75rem]">
+            {loading ? <span className="inline-block h-8 w-28 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-700" /> : card.value}
           </p>
         </div>
       ))}

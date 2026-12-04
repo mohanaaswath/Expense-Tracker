@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { BarChart, Bar, PieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { EXPENSE_CATEGORIES } from '../utils/categories';
 
@@ -38,11 +38,11 @@ const AnalyticsChart = ({ expenses }) => {
     });
 
     return Object.entries(monthMap)
+      .sort(([monthA], [monthB]) => monthA.localeCompare(monthB))
       .map(([month, amount]) => ({
         month: new Date(month + '-01').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
         amount: amount
       }))
-      .sort((a, b) => a.month.localeCompare(b.month))
       .slice(-6);
   }, [expenses]);
 
@@ -56,7 +56,7 @@ const AnalyticsChart = ({ expenses }) => {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="card p-6">
+      <div className="card rounded-2xl p-5 sm:p-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Spending by Category</h3>
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
@@ -79,7 +79,7 @@ const AnalyticsChart = ({ expenses }) => {
         </ResponsiveContainer>
       </div>
 
-      <div className="card p-6">
+      <div className="card rounded-2xl p-5 sm:p-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Monthly Spending Trend</h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={monthlyData}>

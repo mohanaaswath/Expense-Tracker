@@ -1,16 +1,25 @@
-# React + Vite
+﻿# Expense Tracker + Firebase
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and Vite expense dashboard backed by Firebase Authentication and Cloud Firestore. It includes expense management, filtering, analytics, and dark mode.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Install dependencies with `npm install`.
+2. In the Firebase console, create or select a project and register a web app.
+3. Enable **Authentication → Email/Password** and create a **Cloud Firestore** database.
+4. Copy `.env.example` to `.env.local` and add the Firebase web app configuration from Project settings → General → Your apps.
+5. Publish the rules in `firestore.rules` from the Firestore Rules tab. Each user can access only their own `users/{userId}/expenses` documents.
+6. Start the app with `npm run dev`.
 
-## React Compiler
+Firebase Analytics initializes when supported by the browser. It is optional and does not block the app.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Available scripts
 
-## Expanding the ESLint configuration
+- `npm run dev` — start the local development server
+- `npm run lint` — check source files with ESLint
+- `npm run build` — create a production build
+- `npm run preview` — preview the production build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Firebase configuration
+
+The app reads `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`, and optional `VITE_FIREBASE_MEASUREMENT_ID` from `.env.local`.

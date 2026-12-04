@@ -1,26 +1,48 @@
-import { useState, useMemo } from 'react';
-import Navbar from './components/Navbar';
-import StatsCards from './components/StatsCards';
-import ExpenseList from './components/ExpenseList';
-import ExpenseModal from './components/ExpenseModal';
-import Filters from './components/Filters';
-import AnalyticsChart from './components/AnalyticsChart';
-import { useExpenses } from './hooks/useExpenses';
-import { useDarkMode } from './hooks/useDarkMode';
-import { filterByDateRange, filterByCategory, getDateRangePresets } from './utils/dataHelpers';
+import { useState, useMemo } from "react";
+import Navbar from "./components/Navbar";
+import StatsCards from "./components/StatsCards";
+import ExpenseList from "./components/ExpenseList";
+import ExpenseModal from "./components/ExpenseModal";
+import Filters from "./components/Filters";
+import AnalyticsChart from "./components/AnalyticsChart";
+import AuthPage from "./components/AuthExperience";
+import { useExpenses } from "./hooks/useExpenses";
+import { useDarkMode } from "./hooks/useDarkMode";
+import { useAuth } from "./hooks/useAuth";
+import {
+  filterByDateRange,
+  filterByCategory,
+  getDateRangePresets,
+} from "./utils/dataHelpers";
 
 function App() {
-  const { expenses, loading, addExpense, updateExpense, deleteExpense } = useExpenses();
+  const {
+    user,
+    loading: authLoading,
+    error: authError,
+    signIn,
+    signUp,
+    signOut,
+  } = useAuth();
+  const {
+    expenses,
+    loading: expensesLoading,
+    error: expensesError,
+    addExpense,
+    updateExpense,
+    deleteExpense,
+    refetch: refetchExpenses,
+  } = useExpenses(user);
   const [isDark, toggleDarkMode] = useDarkMode();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState(null);
-  const [activeTab, setActiveTab] = useState('expenses');
+  const [activeTab, setActiveTab] = useState("expenses");
 
   const datePresets = getDateRangePresets();
   const [filters, setFilters] = useState({
-    category: 'all',
-    startDate: datePresets.thisMonth.start.toISOString().split('T')[0],
-    endDate: datePresets.thisMonth.end.toISOString().split('T')[0]
+    category: "all",
+    startDate: datePresets.thisMonth.start.toISOString().split("T")[0],
+    endDate: datePresets.thisMonth.end.toISOString().split("T")[0],
   });
 
   const filteredExpenses = useMemo(() => {
@@ -41,7 +63,7 @@ function App() {
   };
 
   const handleDeleteExpense = async (id) => {
-    if (window.confirm('Are you sure you want to delete this expense?')) {
+    if (window.confirm("Are you sure you want to delete this expense?")) {
       await deleteExpense(id);
     }
   };
@@ -54,79 +76,133 @@ function App() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
-      <Navbar isDark={isDark} toggleDarkMode={toggleDarkMode} />
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+        <div className="text-gray-600 dark:text-gray-300">
+          Loading authentication...
+        </div>
+      </div>
+    );
+  }
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Expense Dashboard
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400">
-            Track and manage your expenses efficiently
-          </p>
+  if (!user) {
+    return (
+      <AuthPage
+        onSignIn={signIn}
+        onSignUp={signUp}
+        loading={authLoading}
+        error={authError}
+      />
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#0b1220] dark:text-slate-100">
+      <Navbar
+        isDark={isDark}
+        toggleDarkMode={toggleDarkMode}
+        user={user}
+        onSignOut={signOut}
+      />
+
+      <main id="dashboard" className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
+        <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal-700 dark:text-teal-300">
+              {new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" }).format(new Date())}
+            </p>
+            <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+              Good to see you, {user.displayName?.split(" ")[0] || "there"}
+            </h2>
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 sm:text-base">
+              Here’s your spending overview. Make every dollar count.
+            </p>
+          </div>
+          <button
+            onClick={handleAddExpense}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-950/10 transition hover:bg-teal-800 focus:outline-none focus:ring-4 focus:ring-teal-600/20 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+          >
+            <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v14m-7-7h14" />
+            </svg>
+            Add expense
+          </button>
         </div>
 
-        <StatsCards expenses={filteredExpenses} />
+        <StatsCards expenses={expenses} loading={expensesLoading} />
 
-        <div className="flex space-x-4 mb-6">
+        {expensesError && (
+          <div role="alert" className="mb-6 flex flex-col gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200 sm:flex-row sm:items-center sm:justify-between">
+            <span>We couldn’t sync your expenses: {expensesError}</span>
+            <button onClick={refetchExpenses} className="shrink-0 font-semibold underline underline-offset-4">Try again</button>
+          </div>
+        )}
+
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-800 dark:bg-slate-900" role="tablist" aria-label="Dashboard views">
           <button
-            onClick={() => setActiveTab('expenses')}
-            className={`px-6 py-2 rounded-lg font-medium transition-colors ${
-              activeTab === 'expenses'
-                ? 'bg-primary-600 text-white'
-                : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+            onClick={() => setActiveTab("expenses")}
+            role="tab"
+            aria-selected={activeTab === "expenses"}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
+              activeTab === "expenses"
+                ? "bg-teal-700 text-white shadow-sm dark:bg-teal-500 dark:text-slate-950"
+                : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
             }`}
           >
-            Expenses
+            Transactions
           </button>
           <button
-            onClick={() => setActiveTab('analytics')}
-            className={`px-6 py-2 rounded-lg font-medium transition-colors ${
-              activeTab === 'analytics'
-                ? 'bg-primary-600 text-white'
-                : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+            onClick={() => setActiveTab("analytics")}
+            role="tab"
+            aria-selected={activeTab === "analytics"}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
+              activeTab === "analytics"
+                ? "bg-teal-700 text-white shadow-sm dark:bg-teal-500 dark:text-slate-950"
+                : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
             }`}
           >
             Analytics
           </button>
+          </div>
+          <div className="hidden items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 sm:flex">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+            Live sync
+          </div>
         </div>
 
-        {activeTab === 'expenses' ? (
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            <div className="lg:col-span-3">
+        {activeTab === "expenses" ? (
+          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+            <section className="min-w-0">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Recent transactions</h3>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Your latest spending activity</p>
+                </div>
+                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  {filteredExpenses.length} {filteredExpenses.length === 1 ? "item" : "items"}
+                </span>
+              </div>
               <ExpenseList
                 expenses={filteredExpenses}
                 onEdit={handleEditExpense}
                 onDelete={handleDeleteExpense}
-                loading={loading}
+                loading={expensesLoading}
+                onAdd={handleAddExpense}
+                hasExpenses={expenses.length > 0}
+                onClearFilters={() => setFilters({ category: "all", startDate: "", endDate: "" })}
               />
-            </div>
+            </section>
 
-            <div className="lg:col-span-1">
+            <aside className="xl:sticky xl:top-24">
               <Filters filters={filters} onFilterChange={setFilters} />
-            </div>
+            </aside>
           </div>
         ) : (
           <AnalyticsChart expenses={filteredExpenses} />
         )}
       </main>
-
-      <button
-        onClick={handleAddExpense}
-        className="fixed bottom-8 right-8 w-16 h-16 bg-primary-600 hover:bg-primary-700 text-white rounded-full shadow-2xl hover:shadow-primary-500/50 transition-all duration-200 flex items-center justify-center group z-40"
-        aria-label="Add expense"
-      >
-        <svg
-          className="w-8 h-8 transform group-hover:rotate-90 transition-transform duration-200"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-        </svg>
-      </button>
 
       <ExpenseModal
         isOpen={isModalOpen}

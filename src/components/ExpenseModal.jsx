@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { EXPENSE_CATEGORIES } from "../utils/categories";
 import { formatDateForInput } from "../utils/dataHelpers";
 
