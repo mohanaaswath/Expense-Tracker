@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { BarChart, Bar, PieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { EXPENSE_CATEGORIES } from '../utils/categories';
+import { formatCurrency } from '../utils/dataHelpers';
 
 const AnalyticsChart = ({ expenses }) => {
   const categoryData = useMemo(() => {
@@ -74,7 +75,7 @@ const AnalyticsChart = ({ expenses }) => {
                 <Cell key={`cell-${index}`} fill={entry.color} />
               ))}
             </Pie>
-            <Tooltip formatter={(value) => `$${value.toFixed(2)}`} />
+            <Tooltip formatter={(value) => formatCurrency(value)} />
           </PieChart>
         </ResponsiveContainer>
       </div>
@@ -93,7 +94,7 @@ const AnalyticsChart = ({ expenses }) => {
               className="text-gray-600 dark:text-gray-400"
             />
             <Tooltip
-              formatter={(value) => `$${value.toFixed(2)}`}
+              formatter={(value) => formatCurrency(value)}
               contentStyle={{
                 backgroundColor: 'var(--tooltip-bg)',
                 border: '1px solid var(--tooltip-border)',

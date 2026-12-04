@@ -27,6 +27,7 @@ function App() {
   const {
     expenses,
     loading: expensesLoading,
+    syncing: expensesSyncing,
     error: expensesError,
     addExpense,
     updateExpense,
@@ -68,12 +69,11 @@ function App() {
     }
   };
 
-  const handleSubmitExpense = async (expenseData) => {
+  const handleSubmitExpense = async (expenseData, requestId) => {
     if (editingExpense) {
-      await updateExpense(editingExpense.id, expenseData);
-    } else {
-      await addExpense(expenseData);
+      return updateExpense(editingExpense.id, expenseData);
     }
+    return addExpense(expenseData, requestId);
   };
 
   if (authLoading) {
@@ -166,9 +166,9 @@ function App() {
             Analytics
           </button>
           </div>
-          <div className="hidden items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 sm:flex">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-            Live sync
+          <div className="hidden items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 sm:flex" role="status" aria-live="polite">
+            <span className={`h-2 w-2 rounded-full ${expensesSyncing ? "animate-pulse bg-amber-500" : "bg-emerald-500"}`} />
+            {expensesSyncing ? "Syncing changes" : "Live sync"}
           </div>
         </div>
 

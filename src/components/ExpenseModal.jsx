@@ -2,6 +2,10 @@ import { useState, useEffect } from "react";
 import { EXPENSE_CATEGORIES } from "../utils/categories";
 import { formatDateForInput } from "../utils/dataHelpers";
 
+const createRequestId = () =>
+  globalThis.crypto?.randomUUID?.() ||
+  `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
 const ExpenseModal = ({ isOpen, onClose, onSubmit, editExpense }) => {
   const [formData, setFormData] = useState({
     title: "",
@@ -10,9 +14,12 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, editExpense }) => {
     date: formatDateForInput(new Date()),
   });
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [requestId, setRequestId] = useState(null);
 
   useEffect(() => {
+    setRequestId(editExpense ? null : createRequestId());
     if (editExpense) {
       setFormData({
         title: editExpense.title,
@@ -29,6 +36,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, editExpense }) => {
       });
     }
     setErrors({});
+    setSubmitError("");
   }, [editExpense, isOpen]);
 
   const validate = () => {
@@ -59,6 +67,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, editExpense }) => {
 
     if (!validate()) return;
 
+    setSubmitError("");
     setIsSubmitting(true);
 
     const expenseData = {
@@ -68,9 +77,18 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, editExpense }) => {
       date: formData.date,
     };
 
-    await onSubmit(expenseData);
-    setIsSubmitting(false);
-    onClose();
+    try {
+      const result = await onSubmit(expenseData, requestId);
+      if (!result?.success) {
+        setSubmitError(result?.error || "The expense could not be saved. Please try again.");
+        return;
+      }
+      onClose();
+    } catch (submitError) {
+      setSubmitError(submitError?.message || "The expense could not be saved. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -120,6 +138,11 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, editExpense }) => {
               </div>
 
               <div className="space-y-5">
+                {submitError && (
+                  <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-5 text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
+                    {submitError}
+                  </div>
+                )}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Title
@@ -141,7 +164,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, editExpense }) => {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Amount ($)
+                    Amount (₹)
                   </label>
                   <input
                     type="number"
