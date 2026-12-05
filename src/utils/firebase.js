@@ -1,6 +1,11 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+} from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -31,7 +36,24 @@ export const firebaseApp = getApps().length
   ? getApp()
   : initializeApp(firebaseConfig);
 export const auth = getAuth(firebaseApp);
-export const db = getFirestore(firebaseApp);
+
+// Keep Firestore's local documents and queued writes in IndexedDB so a refresh
+// doesn't discard a transaction while the server is still acknowledging it.
+let firestore;
+try {
+  firestore = initializeFirestore(firebaseApp, {
+    localCache: persistentLocalCache({
+      tabManager: persistentMultipleTabManager(),
+    }),
+  });
+} catch (cacheError) {
+  console.warn(
+    "Persistent Firestore storage is unavailable; using the in-memory cache.",
+    cacheError,
+  );
+  firestore = getFirestore(firebaseApp);
+}
+export const db = firestore;
 
 // Analytics is optional and is unavailable in some browsers and local contexts.
 export const analyticsReady = import("firebase/analytics")
