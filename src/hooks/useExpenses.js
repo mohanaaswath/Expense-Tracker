@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   collection,
   deleteDoc,
@@ -37,6 +37,7 @@ export const useExpenses = (user) => {
   const [loading, setLoading] = useState(Boolean(user));
   const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState(null);
+  const pendingExpenses = useRef(new Map());
   const userId = user?.uid;
 
   const fetchExpenses = useCallback(async () => {
@@ -71,6 +72,7 @@ export const useExpenses = (user) => {
   }, [userId]);
 
   useEffect(() => {
+    pendingExpenses.current.clear();
     if (!userId) {
       setExpenses([]);
       setLoading(false);
@@ -88,13 +90,19 @@ export const useExpenses = (user) => {
       expensesQuery,
       { includeMetadataChanges: true },
       (snapshot) => {
-        setExpenses(
-          snapshot.docs.map((expenseDoc) => ({
+        const syncedExpenses = snapshot.docs.map((expenseDoc) => ({
             id: expenseDoc.id,
             ...expenseDoc.data(),
-          })),
+          }));
+        const syncedIds = new Set(syncedExpenses.map((expense) => expense.id));
+        const stillPending = [...pendingExpenses.current.values()].filter(
+          (expense) => !syncedIds.has(expense.id),
         );
-        setError(null);
+        setExpenses(
+          [...syncedExpenses, ...stillPending].sort((a, b) =>
+            b.date.localeCompare(a.date),
+          ),
+        );
         setLoading(false);
         setSyncing(snapshot.metadata.hasPendingWrites);
       },
@@ -122,6 +130,7 @@ export const useExpenses = (user) => {
         ? doc(db, "users", userId, "expenses", requestId)
         : doc(getExpensesCollection(userId));
       const savedExpense = { ...expense, id: expenseRef.id };
+      pendingExpenses.current.set(savedExpense.id, savedExpense);
       setSyncing(true);
       setExpenses((current) => [
         savedExpense,
@@ -131,14 +140,20 @@ export const useExpenses = (user) => {
       // Firestore applies writes to its local cache immediately, but the promise
       // only resolves after the server acknowledges the write. Don't keep the
       // form open while an offline or slow connection is waiting for that ack.
-      setDoc(expenseRef, expenseData).catch((saveError) => {
-        console.error("Error adding expense:", saveError);
-        setError(getFirestoreErrorMessage(saveError));
-        setSyncing(false);
-        setExpenses((current) =>
-          current.filter((item) => item.id !== expenseRef.id),
-        );
-      });
+      setDoc(expenseRef, expenseData)
+        .then(() => {
+          pendingExpenses.current.delete(savedExpense.id);
+          setSyncing(false);
+        })
+        .catch((saveError) => {
+          console.error("Error adding expense:", saveError);
+          pendingExpenses.current.delete(savedExpense.id);
+          setError(getFirestoreErrorMessage(saveError));
+          setSyncing(false);
+          setExpenses((current) =>
+            current.filter((item) => item.id !== expenseRef.id),
+          );
+        });
       return { success: true, data: savedExpense };
     } catch (saveError) {
       console.error("Error adding expense:", saveError);
