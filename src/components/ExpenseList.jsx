@@ -23,7 +23,7 @@ const ExpenseList = ({ expenses, onEdit, onDelete, loading, onAdd, hasExpenses, 
   if (expenses.length === 0) {
     return (
       <div className="card rounded-2xl px-6 py-14 text-center sm:py-16">
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#efedf9] text-[#62548f] dark:bg-[#302d3d] dark:text-[#dcd5fb]">
           <svg className="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} d="M4 7.5h16v12H4zM7 7.5V5h10v2.5M4 11h16m-4 4h1" />
           </svg>
@@ -33,7 +33,7 @@ const ExpenseList = ({ expenses, onEdit, onDelete, loading, onAdd, hasExpenses, 
         {hasExpenses ? (
           <button onClick={onClearFilters} className="mt-6 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Clear filters</button>
         ) : (
-          <button onClick={onAdd} className="mt-6 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400">Add your first expense</button>
+          <button onClick={onAdd} className="mt-6 rounded-xl bg-[#d9f36a] px-4 py-2.5 text-sm font-bold text-[#171715] transition hover:bg-[#cbed4f]">Add your first expense</button>
         )}
       </div>
     );

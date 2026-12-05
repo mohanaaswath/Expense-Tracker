@@ -3,19 +3,19 @@ const Navbar = ({ isDark, toggleDarkMode, user, onSignOut }) => {
   const userLabel = user?.displayName || user?.email?.split("@")[0] || "Account";
 
   return (
-    <nav className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
+    <nav className="sticky top-0 z-40 border-b border-[#292925] bg-[#171715]/95 text-[#f6f5ed] backdrop-blur-xl">
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-600 text-white shadow-lg shadow-teal-900/15">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#d9f36a] text-[#171715] shadow-lg shadow-black/20">
               <span className="text-white text-xl font-bold">💰</span>
             </div>
             <div>
-              <h1 className="text-base font-bold tracking-tight text-slate-950 dark:text-white sm:text-lg">
+              <h1 className="text-base font-bold tracking-tight text-white sm:text-lg">
                 ExpenseTracker
               </h1>
-              <p className="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">
-                Your money, in focus
+              <p className="hidden text-xs text-[#aaa99f] sm:block">
+                A clearer view of your money
               </p>
             </div>
           </div>
@@ -24,12 +24,12 @@ const Navbar = ({ isDark, toggleDarkMode, user, onSignOut }) => {
             {user && (
               <div className="hidden items-center gap-3 sm:flex">
                 <div className="hidden text-right md:block">
-                  <p className="max-w-56 truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{user.email}</p>
-                  <p className="mt-0.5 flex items-center justify-end gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Live account
+                  <p className="max-w-56 truncate text-sm font-semibold text-[#f2f1e9]">{user.email}</p>
+                  <p className="mt-0.5 flex items-center justify-end gap-1.5 text-xs text-[#aaa99f]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#d9f36a]" />Live account
                   </p>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-800 ring-1 ring-teal-100 dark:bg-teal-950 dark:text-teal-200 dark:ring-teal-900" title={userLabel}>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dcd5fb] text-sm font-bold text-[#30274f] ring-1 ring-white/10" title={userLabel}>
                   {userLabel.slice(0, 1).toUpperCase()}
                 </div>
               </div>
@@ -37,13 +37,13 @@ const Navbar = ({ isDark, toggleDarkMode, user, onSignOut }) => {
 
             <button
               onClick={toggleDarkMode}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3b3b35] bg-[#22221f] text-[#d9f36a] transition hover:border-[#d9f36a] hover:bg-[#2b2b26]"
               aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
               title={isDark ? "Light theme" : "Dark theme"}
             >
               {isDark ? (
                 <svg
-                  className="h-5 w-5 text-amber-500"
+                  className="h-5 w-5 text-[#d9f36a]"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -65,7 +65,7 @@ const Navbar = ({ isDark, toggleDarkMode, user, onSignOut }) => {
             </button>
 
             {user && (
-              <button onClick={onSignOut} className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:px-4">
+              <button onClick={onSignOut} className="rounded-xl border border-[#474740] px-3.5 py-2.5 text-sm font-semibold text-[#f2f1e9] transition hover:border-[#d9f36a] hover:bg-white/5 sm:px-4">
                 Sign out
               </button>
             )}

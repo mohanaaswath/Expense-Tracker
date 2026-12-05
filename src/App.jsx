@@ -96,7 +96,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#0b1220] dark:text-slate-100">
+    <div className="min-h-screen bg-[#f7f7f2] text-[#171715] transition-colors duration-200 dark:bg-[#11110f] dark:text-[#f5f4ed]">
       <Navbar
         isDark={isDark}
         toggleDarkMode={toggleDarkMode}
@@ -105,21 +105,21 @@ function App() {
       />
 
       <main id="dashboard" className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
-        <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal-700 dark:text-teal-300">
+            <p className="mb-3 inline-flex rounded-full bg-[#efedf9] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#62548f] dark:bg-[#302d3d] dark:text-[#dcd5fb]">
               {new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" }).format(new Date())}
             </p>
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-[#171715] dark:text-white sm:text-4xl">
               Good to see you, {user.displayName?.split(" ")[0] || "there"}
             </h2>
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 sm:text-base">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400 sm:text-base">
               Here’s your spending overview. Make every dollar count.
             </p>
           </div>
           <button
             onClick={handleAddExpense}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-950/10 transition hover:bg-teal-800 focus:outline-none focus:ring-4 focus:ring-teal-600/20 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d9f36a] px-5 py-3 text-sm font-bold text-[#171715] shadow-lg shadow-[#b7ce56]/25 transition hover:bg-[#cbed4f] focus:outline-none focus:ring-4 focus:ring-[#bdb1f1]/40"
           >
             <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v14m-7-7h14" />
@@ -138,14 +138,14 @@ function App() {
         )}
 
         <div className="mb-5 flex items-center justify-between gap-4">
-          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-800 dark:bg-slate-900" role="tablist" aria-label="Dashboard views">
+          <div className="inline-flex rounded-xl border border-[#e5e4d9] bg-[#fffef9] p-1 shadow-sm dark:border-[#30302b] dark:bg-[#1b1b18]" role="tablist" aria-label="Dashboard views">
           <button
             onClick={() => setActiveTab("expenses")}
             role="tab"
             aria-selected={activeTab === "expenses"}
             className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
               activeTab === "expenses"
-                ? "bg-teal-700 text-white shadow-sm dark:bg-teal-500 dark:text-slate-950"
+                ? "bg-[#171715] text-[#d9f36a] shadow-sm dark:bg-[#d9f36a] dark:text-[#171715]"
                 : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
             }`}
           >
@@ -157,7 +157,7 @@ function App() {
             aria-selected={activeTab === "analytics"}
             className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
               activeTab === "analytics"
-                ? "bg-teal-700 text-white shadow-sm dark:bg-teal-500 dark:text-slate-950"
+                ? "bg-[#171715] text-[#d9f36a] shadow-sm dark:bg-[#d9f36a] dark:text-[#171715]"
                 : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
             }`}
           >
@@ -165,7 +165,7 @@ function App() {
           </button>
           </div>
           <div className="hidden items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 sm:flex" role="status" aria-live="polite">
-            <span className={`h-2 w-2 rounded-full ${expensesSyncing ? "animate-pulse bg-amber-500" : "bg-emerald-500"}`} />
+            <span className={`h-2 w-2 rounded-full ${expensesSyncing ? "animate-pulse bg-[#a898e8]" : "bg-[#a9c638]"}`} />
             {expensesSyncing ? "Syncing changes" : "Live sync"}
           </div>
         </div>
@@ -178,7 +178,7 @@ function App() {
                   <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Recent transactions</h3>
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Your latest spending activity</p>
                 </div>
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                <span className="rounded-full bg-[#efedf9] px-3 py-1 text-xs font-semibold text-[#62548f] dark:bg-[#302d3d] dark:text-[#dcd5fb]">
                   {filteredExpenses.length} {filteredExpenses.length === 1 ? "item" : "items"}
                 </span>
               </div>

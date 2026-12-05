@@ -20,7 +20,7 @@ const Filters = ({ filters, onFilterChange }) => {
             <h3 className="text-base font-semibold text-slate-900 dark:text-white">Filter activity</h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Narrow down your transactions</p>
           </div>
-          <button type="button" onClick={() => onFilterChange({ category: "all", startDate: "", endDate: "" })} className="text-xs font-semibold text-teal-700 hover:text-teal-900 dark:text-teal-300 dark:hover:text-teal-100">Reset</button>
+          <button type="button" onClick={() => onFilterChange({ category: "all", startDate: "", endDate: "" })} className="text-xs font-bold text-[#7665ac] hover:text-[#514478] dark:text-[#dcd5fb] dark:hover:text-white">Reset</button>
         </div>
 
         <div className="space-y-4">
@@ -54,7 +54,7 @@ const Filters = ({ filters, onFilterChange }) => {
                   key={key}
                   onClick={() => handlePresetChange(preset)}
                   type="button"
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-medium text-slate-600 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-800 dark:hover:bg-teal-950 dark:hover:text-teal-200"
+                  className="rounded-xl border border-[#e5e4d9] bg-[#fffef9] px-3 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-[#bdb1f1] hover:bg-[#efedf9] hover:text-[#514478] dark:border-[#393934] dark:bg-[#1b1b18] dark:text-slate-300 dark:hover:border-[#7665ac] dark:hover:bg-[#302d3d] dark:hover:text-[#f0eef8]"
                 >
                   {preset.label}
                 </button>

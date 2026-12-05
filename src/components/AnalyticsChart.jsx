@@ -68,7 +68,7 @@ const AnalyticsChart = ({ expenses }) => {
               labelLine={false}
               label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
               outerRadius={100}
-              fill="#8884d8"
+              fill="#bdb1f1"
               dataKey="value"
             >
               {categoryData.map((entry, index) => (
@@ -101,7 +101,7 @@ const AnalyticsChart = ({ expenses }) => {
                 borderRadius: '8px'
               }}
             />
-            <Bar dataKey="amount" fill="#0ea5e9" radius={[8, 8, 0, 0]} />
+            <Bar dataKey="amount" fill="#cbed4f" radius={[8, 8, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

@@ -5,7 +5,7 @@ const ExpenseItem = ({ expense, onEdit, onDelete }) => {
   const category = getCategoryById(expense.category);
 
   return (
-    <div className="card group rounded-2xl p-4 transition duration-200 hover:border-teal-200 hover:shadow-md dark:hover:border-teal-900 sm:p-5">
+    <div className="card group rounded-2xl p-4 transition duration-200 hover:border-[#c9c0ef] hover:shadow-md dark:hover:border-[#62548f] sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl" style={{ backgroundColor: `${category.color}18` }}>
@@ -37,7 +37,7 @@ const ExpenseItem = ({ expense, onEdit, onDelete }) => {
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             onClick={() => onEdit(expense)}
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-teal-50 hover:text-teal-700 dark:hover:bg-teal-950 dark:hover:text-teal-300"
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-[#efedf9] hover:text-[#62548f] dark:hover:bg-[#302d3d] dark:hover:text-[#dcd5fb]"
             aria-label="Edit expense"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

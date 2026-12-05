@@ -45,8 +45,8 @@ const StatsCards = ({ expenses, loading = false }) => {
           />
         </svg>
       ),
-      color: "text-sky-600 dark:text-sky-300",
-      bgColor: "bg-sky-50 dark:bg-sky-950/60",
+      color: "text-[#d9f36a]",
+      bgColor: "bg-[#25251f]",
     },
     {
       title: "This Month",
@@ -66,8 +66,8 @@ const StatsCards = ({ expenses, loading = false }) => {
           />
         </svg>
       ),
-      color: "text-emerald-600 dark:text-emerald-300",
-      bgColor: "bg-emerald-50 dark:bg-emerald-950/50",
+      color: "text-[#62548f] dark:text-[#dcd5fb]",
+      bgColor: "bg-[#efedf9] dark:bg-[#302d3d]",
     },
     {
       title: "Average",
@@ -87,8 +87,8 @@ const StatsCards = ({ expenses, loading = false }) => {
           />
         </svg>
       ),
-      color: "text-amber-600 dark:text-amber-300",
-      bgColor: "bg-amber-50 dark:bg-amber-950/50",
+      color: "text-[#7665ac] dark:text-[#dcd5fb]",
+      bgColor: "bg-[#efedf9] dark:bg-[#302d3d]",
     },
     {
       title: "Transactions",
@@ -108,8 +108,8 @@ const StatsCards = ({ expenses, loading = false }) => {
           />
         </svg>
       ),
-      color: "text-violet-600 dark:text-violet-300",
-      bgColor: "bg-violet-50 dark:bg-violet-950/50",
+      color: "text-[#7665ac] dark:text-[#dcd5fb]",
+      bgColor: "bg-[#efedf9] dark:bg-[#302d3d]",
     },
   ];
 
@@ -118,18 +118,18 @@ const StatsCards = ({ expenses, loading = false }) => {
       {cards.map((card) => (
         <div
           key={card.title}
-          className="card group rounded-2xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:p-6"
+          className={`group rounded-2xl border p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:p-6 ${card.title === "Total Expenses" ? "border-[#171715] bg-[#171715] text-white shadow-[0_8px_24px_rgba(23,23,21,0.12)]" : "card"}`}
         >
           <div className="mb-5 flex items-center justify-between">
             <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${card.bgColor} ${card.color}`}>
               {card.icon}
             </div>
-            <span className="rounded-full bg-slate-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:bg-slate-900 dark:text-slate-500">Live</span>
+            <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${card.title === "Total Expenses" ? "bg-white/10 text-[#d9f36a]" : "bg-[#f2f1e9] text-[#85847b] dark:bg-[#252521] dark:text-[#aaa99f]"}`}>Live</span>
           </div>
-          <h3 className="mb-1 text-sm font-medium text-slate-500 dark:text-slate-400">
+          <h3 className={`mb-1 text-sm font-medium ${card.title === "Total Expenses" ? "text-[#bcbcb1]" : "text-slate-500 dark:text-slate-400"}`}>
             {card.title}
           </h3>
-          <p className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-[1.75rem]">
+          <p className={`text-2xl font-semibold tracking-tight sm:text-[1.75rem] ${card.title === "Total Expenses" ? "text-[#d9f36a]" : "text-slate-950 dark:text-white"}`}>
             {loading ? <span className="inline-block h-8 w-28 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-700" /> : card.value}
           </p>
         </div>
