@@ -123,12 +123,22 @@ export const useExpenses = (user) => {
         : doc(getExpensesCollection(userId));
       const savedExpense = { ...expense, id: expenseRef.id };
       setSyncing(true);
-      await setDoc(expenseRef, expenseData);
       setExpenses((current) => [
         savedExpense,
         ...current.filter((item) => item.id !== savedExpense.id),
       ].sort((a, b) => b.date.localeCompare(a.date)));
-      setSyncing(false);
+
+      // Firestore applies writes to its local cache immediately, but the promise
+      // only resolves after the server acknowledges the write. Don't keep the
+      // form open while an offline or slow connection is waiting for that ack.
+      setDoc(expenseRef, expenseData).catch((saveError) => {
+        console.error("Error adding expense:", saveError);
+        setError(getFirestoreErrorMessage(saveError));
+        setSyncing(false);
+        setExpenses((current) =>
+          current.filter((item) => item.id !== expenseRef.id),
+        );
+      });
       return { success: true, data: savedExpense };
     } catch (saveError) {
       console.error("Error adding expense:", saveError);
