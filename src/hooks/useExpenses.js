@@ -122,21 +122,18 @@ export const useExpenses = (user) => {
         ? doc(db, "users", userId, "expenses", requestId)
         : doc(getExpensesCollection(userId));
       const savedExpense = { ...expense, id: expenseRef.id };
+      setSyncing(true);
+      await setDoc(expenseRef, expenseData);
       setExpenses((current) => [
         savedExpense,
         ...current.filter((item) => item.id !== savedExpense.id),
       ].sort((a, b) => b.date.localeCompare(a.date)));
-      setSyncing(true);
-      setDoc(expenseRef, expenseData).catch((saveError) => {
-        setError(getFirestoreErrorMessage(saveError));
-        setSyncing(false);
-        setExpenses((current) =>
-          current.filter((item) => item.id !== expenseRef.id),
-        );
-      });
+      setSyncing(false);
       return { success: true, data: savedExpense };
     } catch (saveError) {
       console.error("Error adding expense:", saveError);
+      setError(getFirestoreErrorMessage(saveError));
+      setSyncing(false);
       return { success: false, error: getFirestoreErrorMessage(saveError) };
     }
   };

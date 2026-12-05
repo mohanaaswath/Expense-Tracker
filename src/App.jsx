@@ -12,7 +12,6 @@ import { useAuth } from "./hooks/useAuth";
 import {
   filterByDateRange,
   filterByCategory,
-  getDateRangePresets,
 } from "./utils/dataHelpers";
 
 function App() {
@@ -39,11 +38,10 @@ function App() {
   const [editingExpense, setEditingExpense] = useState(null);
   const [activeTab, setActiveTab] = useState("expenses");
 
-  const datePresets = getDateRangePresets();
   const [filters, setFilters] = useState({
     category: "all",
-    startDate: datePresets.thisMonth.start.toISOString().split("T")[0],
-    endDate: datePresets.thisMonth.end.toISOString().split("T")[0],
+    startDate: "",
+    endDate: "",
   });
 
   const filteredExpenses = useMemo(() => {
